@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Papyrus World</title>
+
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>💀 Papyrus World</h1>
+  <nav>
+    <button onclick="showScreen('character')">Character</button>
+    <button onclick="showScreen('settings')">Configuración</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- 🧍 CHARACTER -->
+  <section id="characterScreen" class="screen active">
+    <model-viewer
+      id="viewer"
+      src="models/modelo1.glb"
+      auto-rotate
+      camera-controls
+      ar
+    ></model-viewer>
+
+    <div class="controls">
+      <button onclick="selectModel('modelo1.glb')">Modelo 1</button>
+      <button onclick="selectModel('modelo2.glb')">Modelo 2</button>
+      <button onclick="selectModel('modelo3.glb')">Modelo 3</button>
+    </div>
+  </section>
+
+  <!-- ⚙️ SETTINGS -->
+  <section id="settingsScreen" class="screen">
+    <h2>Configuración</h2>
+
+    <label>
+      Rotación automática:
+      <input type="checkbox" id="autoRotate" checked onchange="toggleRotate()">
+    </label>
+
+    <label>
+      Intensidad de luz:
+      <input type="range" min="0" max="2" step="0.1" value="1" onchange="changeLight(this.value)">
+    </label>
+
+    <label>
+      Fondo oscuro:
+      <input type="checkbox" checked onchange="toggleBackground(this.checked)">
+    </label>
+
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
